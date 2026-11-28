@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: audit_sales_gap
+    description: >
+      Answer-key components minus observed sales, by district-week.
+      A non-zero gap means the generator broke the identity.
+      Mart models do not read the answer key. This audit does.
+    columns:
+      - name: gap
+        description: Component sum minus sales, in dollars. The singular test requires this to be under a tenth of a cent.

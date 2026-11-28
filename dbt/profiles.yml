@@ -1,0 +1,7 @@
+mmbench:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: target/mmbench.duckdb
+      threads: 1

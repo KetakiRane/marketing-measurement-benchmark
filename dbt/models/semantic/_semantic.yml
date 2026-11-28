@@ -1,0 +1,80 @@
+version: 2
+
+semantic_models:
+  - name: weekly_channel
+    description: National weekly spend, impressions, and clicks by channel. Not incremental contribution.
+    model: ref('fct_weekly_channel')
+    defaults:
+      agg_time_dimension: week_start
+    entities:
+      - name: channel_week
+        type: primary
+        expr: channel_week_key
+    dimensions:
+      - name: week_start
+        type: time
+        expr: week
+        type_params:
+          time_granularity: week
+      - name: channel
+        type: categorical
+    measures:
+      - name: spend
+        description: Media spend in dollars.
+        agg: sum
+        expr: spend
+      - name: clicks
+        description: Recorded clicks. Not orders.
+        agg: sum
+        expr: clicks
+      - name: impressions
+        description: Served impressions.
+        agg: sum
+        expr: impressions
+
+  - name: weekly_sales
+    description: National weekly sales, including baseline. Not incremental revenue.
+    model: ref('fct_weekly_sales')
+    defaults:
+      agg_time_dimension: week_start
+    entities:
+      - name: sales_week
+        type: primary
+        expr: week_key
+    dimensions:
+      - name: week_start
+        type: time
+        expr: week
+        type_params:
+          time_granularity: week
+    measures:
+      - name: sales
+        description: Total sales dollars, baseline included.
+        agg: sum
+        expr: sales
+
+metrics:
+  - name: media_spend
+    label: Media spend
+    description: Sum of observed media spend. This is not a contribution.
+    type: simple
+    type_params:
+      measure: spend
+  - name: media_clicks
+    label: Media clicks
+    description: Sum of recorded clicks.
+    type: simple
+    type_params:
+      measure: clicks
+  - name: media_impressions
+    label: Media impressions
+    description: Sum of served impressions.
+    type: simple
+    type_params:
+      measure: impressions
+  - name: revenue
+    label: Revenue
+    description: Total sales. Baseline is included, so this is not incremental revenue and not ROAS.
+    type: simple
+    type_params:
+      measure: sales

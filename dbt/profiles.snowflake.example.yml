@@ -1,0 +1,18 @@
+# Optional. `python -m mmbench` does not read this file.
+# Reproducing the benchmark does not need Snowflake, an account, or dbt-snowflake.
+# The staging models use DuckDB's read_csv_auto. Pointing them at Snowflake
+# would take a load step this repository does not run.
+
+mmbench:
+  target: snowflake
+  outputs:
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      schema: mmbench
+      threads: 4

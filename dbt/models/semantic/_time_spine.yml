@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine
+    description: Day spine MetricFlow uses to aggregate the weekly panel up to week, month, and year.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: One row per calendar day from 2022 through 2025.
+        granularity: day
