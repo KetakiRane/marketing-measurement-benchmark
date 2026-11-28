@@ -1,0 +1,147 @@
+{
+  "winner": "mmm",
+  "wape": {
+    "attribution": 1.4631180494836895,
+    "mmm": 0.22016148383894216,
+    "geo": 0.8322725167964236
+  },
+  "true_contribution": {
+    "paid_search": 21973027.11,
+    "paid_social": 9834758.47,
+    "display": 2619599.73,
+    "ctv": 9448620.16,
+    "email": 5760220.77
+  },
+  "true_spend": {
+    "paid_search": 7568245.8,
+    "paid_social": 5128992.68,
+    "display": 3093545.35,
+    "ctv": 6018834.26,
+    "email": 750513.74
+  },
+  "true_roi": {
+    "paid_search": 2.903318376630949,
+    "paid_social": 1.9174834287343925,
+    "display": 0.846795321749526,
+    "ctv": 1.5698422238993504,
+    "email": 7.6750370619463935
+  },
+  "estimates": {
+    "attribution": {
+      "paid_search": 80238201.28999992,
+      "paid_social": 12524764.999999996,
+      "display": 3063273.2100000014,
+      "ctv": 1584876.6699999992,
+      "email": 9121281.61
+    },
+    "mmm": {
+      "paid_search": 30272035.205845647,
+      "paid_social": 10258201.462436799,
+      "display": 3093320.2741911113,
+      "ctv": 8972515.359094243,
+      "email": 4504511.982215478
+    },
+    "geo": {
+      "paid_social": 8325359.302958516
+    }
+  },
+  "percent_error": {
+    "attribution": {
+      "paid_search": 2.6516680604960086,
+      "paid_social": 0.27352034502988615,
+      "display": 0.16936689789626805,
+      "ctv": -0.8322636910826989,
+      "email": 0.5834951426696793
+    },
+    "mmm": {
+      "paid_search": 0.37769070480365174,
+      "paid_social": 0.04305575919616847,
+      "display": 0.18083699534932818,
+      "ctv": -0.050388817927225965,
+      "email": -0.21799664247669479
+    },
+    "geo": {
+      "paid_search": null,
+      "paid_social": -0.15347597723378398,
+      "display": null,
+      "ctv": null,
+      "email": null
+    }
+  },
+  "sales": 132534933.86999999,
+  "baseline": 82874242.05,
+  "noise": 24465.580000000005,
+  "geo_test": {
+    "channel": "paid_social",
+    "test_start": "2024-04-22",
+    "test_end": "2024-06-10",
+    "window_true": 68897.5,
+    "window_estimate": 65164.612540520655,
+    "window_pct_error": -0.05418030348676432,
+    "tail_true": 4430.139999999999,
+    "pre_effect": 0.0,
+    "mde_80": 7648.290178162444,
+    "prior_effect": 72262.5721479516,
+    "prior_roi": 1.8,
+    "powered_on_prior": true,
+    "true_exceeds_mde": true,
+    "withheld_spend": 40145.87341552867,
+    "extrapolated_full": 8325359.302958516,
+    "power_table": [
+      {
+        "channel": "paid_search",
+        "treatment_spend_in_window": 56348.08,
+        "prior_effect": 197218.28,
+        "mde_80": 7648.290178162444,
+        "powered_on_prior": true
+      },
+      {
+        "channel": "paid_social",
+        "treatment_spend_in_window": 0.0,
+        "prior_effect": 0.0,
+        "mde_80": 7648.290178162444,
+        "powered_on_prior": false
+      },
+      {
+        "channel": "display",
+        "treatment_spend_in_window": 24473.489999999998,
+        "prior_effect": 29368.188,
+        "mde_80": 7648.290178162444,
+        "powered_on_prior": true
+      },
+      {
+        "channel": "ctv",
+        "treatment_spend_in_window": 65530.72,
+        "prior_effect": 91743.008,
+        "mde_80": 7648.290178162444,
+        "powered_on_prior": true
+      },
+      {
+        "channel": "email",
+        "treatment_spend_in_window": 6089.349999999999,
+        "prior_effect": 48714.799999999996,
+        "mde_80": 7648.290178162444,
+        "powered_on_prior": true
+      }
+    ],
+    "n_treatment": 10,
+    "n_control": 30
+  },
+  "mmm_r2": 0.996843444003145,
+  "unattributed": 26002536.08999999,
+  "text2sql": {
+    "model_run": false,
+    "accuracy": null,
+    "n_questions": 22,
+    "reason": "No local model is installed. Ollama has no model, and paid APIs were not called."
+  },
+  "environment": {
+    "python": "3.12.3",
+    "dbt": "1.12.7",
+    "dagster": "1.13.31",
+    "duckdb": "2.0.1",
+    "metricflow": "dbt validated semantic_manifest.json. MetricFlow is installed. This run answers the metrics as SQL on the marts, not through MetricFlowEngine",
+    "meridian": "unavailable (ModuleNotFoundError)",
+    "r": "not installed, so Robyn and GeoLift were not run"
+  }
+}
