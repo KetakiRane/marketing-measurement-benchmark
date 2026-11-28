@@ -1,0 +1,10 @@
+{
+  "model_run": false,
+  "model": null,
+  "reason": "No local model is installed. Ollama has no model, and paid APIs were not called.",
+  "n_questions": 22,
+  "accuracy": null,
+  "gold_checked": true,
+  "taxonomy": {},
+  "failures": []
+}

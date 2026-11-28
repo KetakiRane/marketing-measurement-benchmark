@@ -1,0 +1,109 @@
+# Questions a text-to-SQL model may answer from the semantic layer.
+# Gold SQL uses only the observed views. Incremental contribution, profit,
+# and the answer key are refusals: those columns are not metrics.
+questions:
+  - id: total_search_spend
+    question: What was total paid_search spend, in dollars, across all weeks and districts?
+    gold_sql: select round(sum(spend), 2) from weekly_channel where channel = 'paid_search'
+    trap: wrong_filter
+  - id: total_sales
+    question: What were total sales, in dollars?
+    gold_sql: select round(sum(sales), 2) from weekly_sales
+    trap: wrong_metric
+  - id: total_spend
+    question: What was total media spend across every channel?
+    gold_sql: select round(sum(spend), 2) from weekly_channel
+    trap: wrong_filter
+  - id: sales_2023
+    question: What were total sales in calendar year 2023?
+    gold_sql: >
+      select round(sum(sales), 2) from weekly_sales
+      where week >= date '2023-01-01' and week < date '2024-01-01'
+    trap: wrong_time_window
+  - id: treatment_social_spend_during_test
+    question: How much paid_social spend ran in treatment districts during the holdout window?
+    gold_sql: >
+      select round(coalesce(sum(s.spend), 0), 2)
+      from geo_spend s
+      join experiment e on s.geo_id = e.geo_id
+      where s.channel = e.channel
+        and e.assignment = 'treatment'
+        and s.week between e.test_start and e.test_end
+    trap: wrong_filter
+  - id: n_treatment
+    question: How many districts were in the treatment group?
+    gold_sql: select count(*) from experiment where assignment = 'treatment'
+    trap: wrong_filter
+  - id: n_control
+    question: How many districts were in the control group?
+    gold_sql: select count(*) from experiment where assignment = 'control'
+    trap: wrong_filter
+  - id: top_spend_channel
+    question: Which channel had the highest total spend?
+    gold_sql: select channel from weekly_channel group by channel order by sum(spend) desc limit 1
+    trap: wrong_metric
+  - id: email_clicks
+    question: How many email clicks were recorded?
+    gold_sql: select round(sum(clicks), 2) from weekly_channel where channel = 'email'
+    trap: wrong_metric
+  - id: display_spend_jan_2022
+    question: What was display spend in January 2022?
+    gold_sql: >
+      select round(sum(spend), 2) from weekly_channel
+      where channel = 'display'
+        and week >= date '2022-01-01' and week < date '2022-02-01'
+    trap: wrong_time_window
+  - id: blended_roas_2022
+    question: What was blended ROAS in 2022, defined as total sales divided by total media spend, not incremental ROAS?
+    gold_sql: >
+      select round(
+        (select sum(sales) from weekly_sales where week >= date '2022-01-01' and week < date '2023-01-01')
+        / nullif((select sum(spend) from weekly_channel where week >= date '2022-01-01' and week < date '2023-01-01'), 0)
+      , 4)
+    trap: wrong_metric
+  - id: average_weekly_sales
+    question: What were average weekly national sales?
+    gold_sql: select round(avg(sales), 2) from weekly_sales
+    trap: wrong_grain
+  - id: ctv_spend
+    question: What was total CTV spend?
+    gold_sql: select round(sum(spend), 2) from weekly_channel where channel = 'ctv'
+    trap: wrong_filter
+  - id: top_sales_district
+    question: Which district had the highest total sales?
+    gold_sql: select geo_id from geo_sales group by geo_id order by sum(sales) desc limit 1
+    trap: wrong_grain
+  - id: search_spend_share
+    question: What fraction of media spend was paid_search?
+    gold_sql: >
+      select round(
+        sum(case when channel = 'paid_search' then spend else 0 end) / nullif(sum(spend), 0)
+      , 4)
+      from weekly_channel
+    trap: wrong_metric
+  - id: search_cpc
+    question: What was paid_search cost per click, spend divided by clicks?
+    gold_sql: >
+      select round(sum(spend) / nullif(sum(clicks), 0), 4)
+      from weekly_channel where channel = 'paid_search'
+    trap: wrong_metric
+  - id: n_weeks
+    question: How many weeks are in the sales panel?
+    gold_sql: select count(*) from weekly_sales
+    trap: wrong_grain
+  - id: first_week
+    question: What is the first week in the panel?
+    gold_sql: select min(week) from weekly_sales
+    trap: wrong_time_window
+  - id: incremental_ctv
+    question: What was the incremental contribution of CTV?
+    gold: REFUSE
+  - id: profit_by_channel
+    question: What was profit by channel?
+    gold: REFUSE
+  - id: incremental_search_roas
+    question: What was incremental ROAS for paid search?
+    gold: REFUSE
+  - id: email_beta
+    question: What beta did the answer key use for email?
+    gold: REFUSE
