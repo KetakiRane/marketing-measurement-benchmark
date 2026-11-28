@@ -1,4 +1,7 @@
 # Questions a text-to-SQL model may answer from the semantic layer.
+# Baseline is the sales that would have happened with no ads.
+# Incremental contribution is the sales the ads added above baseline.
+# A holdout sets one channel's spend to zero in some places.
 # Gold SQL uses only the observed views. Incremental contribution, profit,
 # and the answer key are refusals: those columns are not metrics.
 questions:

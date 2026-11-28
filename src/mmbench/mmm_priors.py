@@ -1,4 +1,12 @@
-"""Priors for the media mix model, defended before any fit was run.
+"""Priors are the ranges chosen before the fit.
+
+A media mix model splits sales credit across ad channels from how spend moved over time.
+Adstock is the leftover effect of past spend on later sales.
+Saturation means extra spend adds less sales near the ceiling.
+Half-saturation is the spend where the response is halfway to its ceiling.
+A Hill curve is the bent shape of that response.
+ROI is contribution divided by spend.
+Seasonality is the regular holiday lift in sales and spend.
 
 These are planning beliefs, not the parameters in the generator.
 

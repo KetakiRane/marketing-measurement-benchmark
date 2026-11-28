@@ -2,7 +2,10 @@ version: 2
 
 semantic_models:
   - name: weekly_channel
-    description: National weekly spend, impressions, and clicks by channel. Not incremental contribution.
+    description: >
+      Baseline is the sales that would have happened with no ads.
+      Incremental contribution is the sales the ads added above baseline.
+      National weekly spend, impressions, and clicks by channel are not incremental contribution.
     model: ref('fct_weekly_channel')
     defaults:
       agg_time_dimension: week_start
@@ -74,7 +77,9 @@ metrics:
       measure: impressions
   - name: revenue
     label: Revenue
-    description: Total sales. Baseline is included, so this is not incremental revenue and not ROAS.
+    description: >
+      ROAS is revenue divided by ad spend.
+      Total sales include baseline, so this metric is not incremental revenue and not ROAS.
     type: simple
     type_params:
       measure: sales

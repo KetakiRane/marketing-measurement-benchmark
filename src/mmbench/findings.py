@@ -58,7 +58,9 @@ def write_findings(card: dict, path: Path, environment: dict, text2sql: dict) ->
     lines = [
         "# Findings",
         "",
-        "Primary score is WAPE on the five channels' three-year incremental contribution: the sum of absolute dollar errors divided by the sum of the true contributions. A channel a method does not estimate counts as zero. Lower is closer.",
+        "WAPE is the sum of absolute dollar errors divided by total true incremental contribution. Incremental contribution is the sales the ads added above baseline. Baseline is the sales that would have happened with no ads. A channel a method does not estimate counts as zero. Lower is closer.",
+        "",
+        "A media mix model splits sales credit across ad channels from how spend moved over time. Attribution gives each sale to the last ad click before the order. A geo test turns a channel off in some places and compares sales with places that kept it.",
         "",
         f"{METHOD_NAME[winner]} is closest, at WAPE {pct(card['wape'][winner])}. {others}",
         "",
@@ -118,6 +120,8 @@ def _failure_paragraphs(card: dict) -> str:
     geo = card["geo_test"]
     window_error = geo["window_pct_error"]
     parts.append(
+        "A holdout is a test that sets one channel's spend to zero in some places. "
+        "An estimand is the quantity the test is built to measure. "
         f"On the holdout's own estimand, the geo test is {signed_pct(window_error)} "
         f"({money(geo['window_estimate'])} against {money(geo['window_true'])} of "
         f"{geo['channel']} sales actually removed during the window)."
@@ -126,7 +130,11 @@ def _failure_paragraphs(card: dict) -> str:
 
 
 def _table(card: dict) -> str:
-    header = "| Channel | True contribution | True spend | True ROI | Attribution | MMM | Geo read-through |"
+    header = (
+        "ROI is contribution divided by spend. "
+        "A read-through applies the window return to that channel's full spend.\n\n"
+        "| Channel | True contribution | True spend | True ROI | Attribution | MMM | Geo read-through |"
+    )
     rule = "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"
     rows = [header, rule]
     spend = card.get("true_spend", {})
@@ -178,10 +186,12 @@ def _geo_paragraph(geo: dict, true_contribution: dict) -> str:
     return (
         f"Geo holdout on {geo['channel']}, {geo['test_start']} through {geo['test_end']}, "
         f"{geo['n_treatment']} treatment districts. "
+        f"MDE is the smallest effect the test was built to detect. "
         f"The 80% MDE on the window total is {money(geo['mde_80'])}. "
         f"The planning effect, prior ROI {geo['prior_roi']:.1f} times withheld spend {money(geo['withheld_spend'])}, "
         f"is {money(geo['prior_effect'])}, so the design {powered} on that prior. "
         f"The true window effect is {clears} that MDE. "
+        f"Adstock is the leftover effect of past spend on later sales. "
         f"After the window, another {money(geo['tail_true'])} of contribution was still missing while adstock rebuilt. "
         f"The test does not count that tail. "
         f"Reading the window ROI across all three years of {geo['channel']} spend produces "
@@ -198,8 +208,14 @@ def _mmm_paragraph(card: dict) -> str:
     fitted = card["mmm_spec"][worst]
     truth = card["true_spec"][worst]
     return (
+        "Priors are the ranges chosen before the fit. "
+        "Saturation means extra spend adds less sales near the ceiling. "
+        "A Hill curve is the bent shape of that response. "
+        "Coordinate descent fits one setting at a time. "
         f"The mix model is geometric adstock and a Hill curve, fit by coordinate descent inside the priors in `src/mmbench/mmm_priors.py`. "
+        "R² is the share of weekly sales movement the fit tracks. "
         f"In-sample R² on weekly sales is {card['mmm_r2']:.3f}. "
+        "Half-saturation is the spend where the response is halfway to its ceiling. "
         f"On {worst}, the fit chose decay {fitted['decay']:.2f}, slope {fitted['slope']:.1f}, and half-saturation {money(fitted['half_sat'])}; "
         f"the generator used decay {truth['decay']:.2f}, slope {truth['slope']:.2f}, and half-saturation {money(truth['half_sat'])}. "
         f"Priors were not updated after seeing these numbers."

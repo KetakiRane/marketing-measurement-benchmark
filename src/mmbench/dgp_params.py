@@ -21,13 +21,17 @@ SEASON_PEAK_WEEK = 47
 TREND_PER_WEEK = 0.0008
 NOISE_SD_FRAC = 0.025
 
+# A holdout sets one channel's spend to zero in some places.
 # Hold out paid social in 10 of 40 districts for these week indexes, inclusive.
 TEST_CHANNEL = "paid_social"
 TEST_START_INDEX = 120
 TEST_END_INDEX = 127
 N_TREATMENT = 10
 
+# Adstock is the leftover effect of past spend on this week's sales.
 # decay: geometric adstock A_t = spend_t + decay * A_{t-1}
+# Saturation means extra spend adds less sales near the ceiling.
+# Half-saturation is the spend where the response is halfway to its ceiling.
 # slope, half_sat: Hill saturation on the adstock, half_sat in national dollars
 # beta: weekly contribution at full saturation, national dollars
 # spend_base: typical national weekly budget before seasonality and flighting
