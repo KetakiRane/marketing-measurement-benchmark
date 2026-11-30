@@ -1,3 +1,5 @@
+This study now lives in [marketing-analytics-projects/marketing-measurement-benchmark](https://github.com/KetakiRane/marketing-analytics-projects/tree/main/marketing-measurement-benchmark).
+
 # marketing-measurement-benchmark
 
 ## Finding
